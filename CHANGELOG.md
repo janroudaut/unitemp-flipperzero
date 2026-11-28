@@ -5,6 +5,7 @@
 - Heat index: instead of a separate frame (which changed the layout), the temperature frame shows the heat index for 2 s every 15 s, when it is defined (from 21 °C).
 - Fixed a 4-digit pressure (hPa) drawn over the pressure icon in the small frame.
 - Fixed the "Env. state LED" and "Env. state sound" settings not being saved: they were read from the settings file but never written, so they were back ON at every launch.
+- Added data logging to the SD card: "Log to SD" and "Log interval" settings (10 s to 1 h). While the sensor values are displayed, every sensor is appended to `apps_data/temp_sensors_reader/logs/YYYY-MM-DD.csv` (one file per day, fixed units, spreadsheet friendly), also with the screen off. A blinking dot shows that logging is on.
 ## Unitemp 2.1
 - Fixed AHT10 initialization
 ## Unitemp 2.0

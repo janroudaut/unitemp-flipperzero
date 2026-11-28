@@ -18,6 +18,10 @@
 #ifndef UNITEMP_H_
 #define UNITEMP_H_
 
+// Views declare firmware icons that some SDKs (Momentum, RogueMaster) already export;
+// without this, -Werror=redundant-decls breaks the build there.
+#pragma GCC diagnostic ignored "-Wredundant-decls"
+
 #include <gui/gui.h>
 #include <gui/view.h>
 #include <gui/scene_manager.h>

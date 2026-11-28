@@ -22,7 +22,7 @@
 #include <string.h>
 
 #define LOG_DIR             APP_DATA_PATH("logs")
-#define LOG_HEADER          "date;time;sensor;model;temperature_C;humidity_pct;pressure_hPa;co2_ppm\r\n"
+#define LOG_HEADER          "date;time;sensor;model;temperature_C;humidity_pct;pressure_hPa;co2_ppm;air_quality\r\n"
 //Longest wait for every sensor to answer before the first sample of a session
 #define LOG_FIRST_WAIT_MS   15000UL
 //Blinking period of the indicator
@@ -113,6 +113,11 @@ static void append_sensor_line(FuriString* line, const DateTime* dt, Sensor* sen
     furi_string_push_back(line, ';');
     if(type == UT_DATA_TYPE_TEMP_HUM_CO2) {
         append_fixed(line, sensor->co2, 0);
+    }
+    furi_string_push_back(line, ';');
+    //Empty while the BME680 gas sensor warms up, or for sensors without one
+    if(sensor->air_quality >= 0) {
+        furi_string_cat_printf(line, "%d", sensor->air_quality);
     }
     furi_string_cat_str(line, "\r\n");
 }
